@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus | Happy Feet Kids Preschool & Daycare</title>
+  <meta name="description" content="Virtually explore the Happy Feet Kids campus in Bachupally, Hyderabad: classrooms, play areas, day care spaces, safety systems, activities, events, and parent-loved moments.">
+  <meta name="author" content="Happy Feet Kids">
+  <meta property="og:title" content="Step Inside Happy Feet Kids Campus">
+  <meta property="og:description" content="An immersive look at the spaces where curiosity grows, friendships blossom, creativity thrives, and every child feels at home.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body class="campus-page">
+  <div id="site-nav"></div>
+
+  <main>
+    <header class="campus-hero" id="campus-top">
+      <div class="about-hero-art" aria-hidden="true">
+        <span class="bubble b-teal"></span>
+        <span class="bubble b-pink"></span>
+        <span class="bubble b-gold"></span>
+      </div>
+      <div class="wrap campus-hero-grid">
+        <div class="campus-hero-copy reveal">
+          <span class="eyebrow">Campus Tour</span>
+          <h1>Step Inside Happy Feet</h1>
+          <p>Explore the spaces where curiosity grows, friendships blossom, creativity thrives, and every child feels at home.</p>
+          <div class="hero-btns">
+            <a href="contact.html" class="btn btn-primary">Schedule a Campus Visit</a>
+            <a href="index.html#admission" class="btn btn-ghost">Admissions Open</a>
+          </div>
+        </div>
+        <div class="campus-hero-collage reveal" aria-label="Campus photo collage placeholders">
+          <div class="campus-shot shot-main"><div class="imgph dark"><span class="ic">360</span><span class="lbl">Campus entrance photo</span><span class="ratio">wide hero</span></div></div>
+          <div class="campus-shot shot-one"><div class="imgph"><span class="ic">01</span><span class="lbl">Classroom</span></div></div>
+          <div class="campus-shot shot-two"><div class="imgph"><span class="ic">02</span><span class="lbl">Play area</span></div></div>
+          <div class="campus-shot shot-three"><div class="imgph"><span class="ic">03</span><span class="lbl">Activity room</span></div></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="sec campus-stats">
+      <div class="wrap stats-ribbon reveal">
+        <div><strong>7+</strong><span>safe learning zones</span></div>
+        <div><strong>100%</strong><span>CCTV-monitored spaces</span></div>
+        <div><strong>500+</strong><span>happy family memories</span></div>
+        <div><strong>Daily</strong><span>cleaning & hygiene checks</span></div>
+      </div>
+    </section>
+
+    <section class="sec virtual-campus tour" id="virtual-tour">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:#fff">360&deg; Virtual Experience</span>
+          <h2>Walk through our campus before you visit</h2>
+          <p style="color:rgba(255,255,255,.85)">Tap hotspots to preview classrooms, activity rooms, play zones, reading corners, day care spaces, and outdoor areas.</p>
+        </div>
+        <div class="virtual-layout">
+          <div class="virtual-viewer reveal" id="campusViewer">
+            <div class="viewer-panorama active" data-area="Classrooms">
+              <div class="imgph dark"><span class="ic">360</span><span class="lbl">Interactive 360 campus tour viewer</span><span class="ratio">16:9 panorama</span></div>
+            </div>
+            <button class="hotspot hs-class active" data-area="Classrooms" aria-label="Classrooms hotspot"><span>Classrooms</span></button>
+            <button class="hotspot hs-play" data-area="Play Area" aria-label="Play Area hotspot"><span>Play Area</span></button>
+            <button class="hotspot hs-activity" data-area="Activity Rooms" aria-label="Activity Rooms hotspot"><span>Activity Rooms</span></button>
+            <button class="hotspot hs-reading" data-area="Reading Corner" aria-label="Reading Corner hotspot"><span>Reading Corner</span></button>
+            <button class="hotspot hs-care" data-area="Day Care Area" aria-label="Day Care Area hotspot"><span>Day Care Area</span></button>
+            <button class="hotspot hs-outdoor" data-area="Outdoor Spaces" aria-label="Outdoor Spaces hotspot"><span>Outdoor Spaces</span></button>
+            <button class="fullscreen-btn" id="campusFullscreen" type="button">Fullscreen</button>
+          </div>
+          <div class="virtual-panel reveal">
+            <span class="eyebrow">Currently viewing</span>
+            <h3 id="viewerTitle">Classrooms</h3>
+            <p id="viewerText">Bright, child-scaled classrooms designed for focus, discovery, movement, and teacher-guided small-group learning.</p>
+            <div class="tour-chips area-tabs" id="areaTabs">
+              <button class="active" data-area="Classrooms">Classrooms</button>
+              <button data-area="Play Area">Play Area</button>
+              <button data-area="Activity Rooms">Activity Rooms</button>
+              <button data-area="Reading Corner">Reading Corner</button>
+              <button data-area="Day Care Area">Day Care Area</button>
+              <button data-area="Outdoor Spaces">Outdoor Spaces</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec campus-highlights">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Campus Highlights</span>
+          <h2>Spaces designed around a child's comfort, curiosity, and safety</h2>
+          <p>Each area balances visual warmth, easy supervision, movement, creativity, hygiene, and independence.</p>
+        </div>
+        <div class="highlight-mosaic">
+          <article class="highlight-card large reveal"><div class="imgph dark"><span class="ic">01</span><span class="lbl">Bright classrooms</span></div><div><h3>Bright Classrooms</h3><p>Open, cheerful learning corners with child-friendly furniture.</p></div></article>
+          <article class="highlight-card tall reveal"><div class="imgph"><span class="ic">02</span><span class="lbl">Indoor activity zones</span></div><div><h3>Indoor Activity Zones</h3><p>Movement, role play, music, and group exploration.</p></div></article>
+          <article class="highlight-card reveal"><div class="imgph"><span class="ic">03</span><span class="lbl">Outdoor play area</span></div><div><h3>Outdoor Play Area</h3><p>Fresh-air play that builds coordination and confidence.</p></div></article>
+          <article class="highlight-card reveal"><div class="imgph"><span class="ic">04</span><span class="lbl">Reading corner</span></div><div><h3>Reading & Story Corner</h3><p>Cozy book nooks for quiet imagination.</p></div></article>
+          <article class="highlight-card wide reveal"><div class="imgph dark"><span class="ic">05</span><span class="lbl">Art studio</span></div><div><h3>Art & Creativity Studio</h3><p>Mess-friendly zones for paint, craft, clay, and expression.</p></div></article>
+          <article class="highlight-card reveal"><div class="imgph"><span class="ic">06</span><span class="lbl">Day care spaces</span></div><div><h3>Safe Day Care Spaces</h3><p>Rest, meals, and gentle routines in a home-like setup.</p></div></article>
+          <article class="highlight-card reveal"><div class="imgph"><span class="ic">07</span><span class="lbl">Infrastructure</span></div><div><h3>Child-Friendly Infrastructure</h3><p>Rounded edges, accessible shelves, safe surfaces, and easy supervision.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec events-gallery">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Events & Celebrations</span>
+          <h2>Memories that build confidence, community, and joy</h2>
+          <p>Celebrations become a child’s first stage, first cheer, first team moment, and first proud family memory.</p>
+        </div>
+        <div class="event-photo-grid">
+          <article class="event-photo-card feature reveal"><div class="imgph dark"><span class="ic">AD</span><span class="lbl">Annual Day</span></div><div class="event-copy"><span>48 photos</span><h3>Annual Day</h3><p>Stage confidence, costumes, songs, applause, and proud parent moments.</p></div></article>
+          <article class="event-photo-card reveal"><div class="imgph"><span class="ic">SD</span><span class="lbl">Sports Day</span></div><div class="event-copy"><span>36 photos</span><h3>Sports Day</h3><p>Team spirit, courage, movement, and happy cheering.</p></div></article>
+          <article class="event-photo-card reveal"><div class="imgph"><span class="ic">FD</span><span class="lbl">Fancy Dress</span></div><div class="event-copy"><span>28 photos</span><h3>Fancy Dress Competition</h3><p>Imagination, expressive speech, and playful character days.</p></div></article>
+          <article class="event-photo-card reveal"><div class="imgph"><span class="ic">GD</span><span class="lbl">Grandparents Day</span></div><div class="event-copy"><span>34 photos</span><h3>Grandparents Day</h3><p>Stories, blessings, family warmth, and intergenerational joy.</p></div></article>
+          <article class="event-photo-card reveal"><div class="imgph"><span class="ic">CD</span><span class="lbl">Children's Day</span></div><div class="event-copy"><span>40 photos</span><h3>Children's Day</h3><p>Games, treats, laughter, friendship, and feeling celebrated.</p></div></article>
+          <article class="event-photo-card reveal"><div class="imgph"><span class="ic">CF</span><span class="lbl">Cultural Festivals</span></div><div class="event-copy"><span>52 photos</span><h3>Cultural Festivals</h3><p>Color, music, traditions, food, and shared school spirit.</p></div></article>
+          <article class="event-photo-card reveal"><div class="imgph"><span class="ic">ID</span><span class="lbl">Independence Day</span></div><div class="event-copy"><span>24 photos</span><h3>Independence Day</h3><p>Simple patriotism through songs, colors, and togetherness.</p></div></article>
+          <article class="event-photo-card reveal"><div class="imgph"><span class="ic">GC</span><span class="lbl">Graduation</span></div><div class="event-copy"><span>31 photos</span><h3>Graduation Ceremony</h3><p>Milestones, readiness, friendships, and bright next steps.</p></div></article>
+          <article class="event-photo-card reveal"><div class="imgph"><span class="ic">FT</span><span class="lbl">Field trips</span></div><div class="event-copy"><span>22 photos</span><h3>Educational Field Trips</h3><p>Real-world observation, questions, vocabulary, and wonder.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec memory-wall-section">
+      <div class="wrap memory-grid">
+        <div class="featured-photo reveal">
+          <span class="eyebrow">Featured Photo Of The Week</span>
+          <div class="feature-frame"><div class="imgph dark"><span class="ic">W</span><span class="lbl">Photo of the week</span><span class="ratio">portrait memory</span></div></div>
+          <h3>First library card smiles</h3>
+          <p>A small reading milestone that turned into a big confidence moment.</p>
+        </div>
+        <div class="memory-wall reveal">
+          <span class="eyebrow">Memory Wall</span>
+          <h2>Little wins worth saving</h2>
+          <div class="memory-notes">
+            <span>First stage performance</span><span>Shared a favorite story</span><span>Helped a friend</span><span>Finished an art piece</span><span>Won a relay race</span><span>Led circle time</span>
+          </div>
+        </div>
+        <div class="achievement-showcase reveal">
+          <span class="eyebrow">Achievement Showcase</span>
+          <h2>Confidence grows in visible steps</h2>
+          <div class="achievement-list">
+            <div><strong>Stage Ready</strong><span>public speaking & expression</span></div>
+            <div><strong>Creative Thinkers</strong><span>art, craft, music & imagination</span></div>
+            <div><strong>Kind Friends</strong><span>sharing, helping, teamwork</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec programs-final-cta">
+      <div class="wrap">
+        <div class="about-cta-box reveal">
+          <span class="eyebrow">Visit Us</span>
+          <h2>Come Experience Happy Feet In Person</h2>
+          <p>Photos tell part of the story. A visit lets you feel the warmth, joy, and care that make Happy Feet special.</p>
+          <div class="hero-btns">
+            <a href="contact.html" class="btn btn-primary">Book A Campus Visit</a>
+            <a href="index.html#admission" class="btn btn-ghost">Start Admissions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <div class="lb-stage">
+      <div class="lb-media" id="lbMedia"></div>
+      <div class="lb-cap" id="lbCap"></div>
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

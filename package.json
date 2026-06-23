@@ -1,0 +1,19 @@
+{
+  "name": "happy-feet-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Happy Feet Kids preschool and daycare website",
+  "dependencies": {
+    "nodemailer": "^7.0.3"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check assets/js/contact.js && node --check api/contact.js"
+  },
+  "devDependencies": {
+    "vercel": "^44.2.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
