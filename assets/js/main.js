@@ -164,6 +164,94 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   })();
 
+  /* Team track manual drag/swipe scrolling with autoplay pause/resume */
+  (function () {
+    document.querySelectorAll('[data-team-track]').forEach(track => {
+      let isDragging = false;
+      let startX = 0;
+      let startScroll = 0;
+      let autoFrame = null;
+      let autoResumeTimer = null;
+      let autoDirection = 1;
+
+      const pauseAuto = () => {
+        if (autoFrame) {
+          cancelAnimationFrame(autoFrame);
+          autoFrame = null;
+        }
+        if (autoResumeTimer) {
+          clearTimeout(autoResumeTimer);
+          autoResumeTimer = null;
+        }
+      };
+
+      const resumeAuto = () => {
+        if (autoFrame || isDragging) return;
+        if (autoResumeTimer) clearTimeout(autoResumeTimer);
+        autoResumeTimer = setTimeout(() => {
+          autoResumeTimer = null;
+          startAuto();
+        }, 1400);
+      };
+
+      const startAuto = () => {
+        if (autoFrame || isDragging) return;
+        const step = () => {
+          const maxScroll = track.scrollWidth - track.clientWidth;
+          if (maxScroll <= 0) {
+            autoFrame = requestAnimationFrame(step);
+            return;
+          }
+          track.scrollLeft += autoDirection * 0.45;
+          if (track.scrollLeft <= 0) autoDirection = 1;
+          else if (track.scrollLeft >= maxScroll) autoDirection = -1;
+          autoFrame = requestAnimationFrame(step);
+        };
+        autoFrame = requestAnimationFrame(step);
+      };
+
+      track.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        isDragging = true;
+        pauseAuto();
+        track.setPointerCapture(event.pointerId);
+        startX = event.clientX;
+        startScroll = track.scrollLeft;
+        track.classList.add('dragging');
+      });
+
+      track.addEventListener('pointermove', (event) => {
+        if (!isDragging) return;
+        event.preventDefault();
+        track.scrollLeft = startScroll - (event.clientX - startX);
+      });
+
+      const endDrag = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+        resumeAuto();
+      };
+
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+      track.addEventListener('pointerleave', endDrag);
+      track.addEventListener('dragstart', (event) => event.preventDefault());
+
+      track.addEventListener('touchstart', pauseAuto, { passive: true });
+      track.addEventListener('wheel', (event) => {
+        if (Math.abs(event.deltaY) > 0 && !event.shiftKey) {
+          event.preventDefault();
+          pauseAuto();
+          track.scrollLeft += event.deltaY;
+          resumeAuto();
+        }
+      }, { passive: false });
+
+      startAuto();
+    });
+  })();
+
   /* Scroll reveals */
   if (reduce) {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
@@ -177,6 +265,48 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+
+  /* Animated story counters */
+  const statCounters = document.querySelectorAll('.stat-number');
+  if (statCounters.length) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.target || 0);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        const duration = reduceMotion ? 0 : 1200;
+        const startTime = performance.now();
+
+        const tick = (time) => {
+          const progress = Math.min((time - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(target * eased);
+          el.textContent = `${prefix}${current}${suffix}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = `${prefix}${target}${suffix}`;
+            el.closest('.about-badge')?.classList.add('is-animated');
+          }
+        };
+
+        if (!reduceMotion) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = `${prefix}${target}${suffix}`;
+          el.closest('.about-badge')?.classList.add('is-animated');
+        }
+
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+
+    statCounters.forEach(counter => counterObserver.observe(counter));
   }
 
   /* Hero parallax */

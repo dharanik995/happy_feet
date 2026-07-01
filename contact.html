@@ -69,24 +69,29 @@
             
           </div>
 
-          <form class="contact-form reveal" id="contactForm" novalidate>
+          <form id="contactForm" novalidate >
             <div class="form-heading">
               <h2>Send an enquiry</h2>
               <p>Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
             </div>
 
-            <div class="form-grid">
+            <div class="form-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:5px;align-items:start;">
               <div class="field">
                 <label for="parentName">Parent Name <span aria-hidden="true">*</span></label>
                 <input id="parentName" name="parentName" type="text" autocomplete="name" maxlength="80" required aria-describedby="parentNameError">
                 <span class="field-error" id="parentNameError"></span>
               </div>
               <div class="field">
-                <label for="childName">Child Name <span class="optional">(Optional)</span></label>
-                <input id="childName" name="childName" type="text" autocomplete="off" maxlength="80">
+                <label for="childName">Child's Name <span aria-hidden="true">*</span></label>
+                <input id="childName" name="childName" type="text" autocomplete="off" maxlength="80" required aria-describedby="childNameError">
                 <span class="field-error" id="childNameError"></span>
               </div>
               <div class="field">
+                <label for="dob">Date of Birth <span aria-hidden="true">*</span></label>
+                <input id="dob" name="dob" type="date" required aria-describedby="dobError">
+                <span class="field-error" id="dobError"></span>
+              </div>
+              <div class="field field-mobile">
                 <label for="mobile">Mobile Number <span aria-hidden="true">*</span></label>
                 <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +91 XXXXX XXXXX" maxlength="20" required aria-describedby="mobileHint mobileError">
                 <span class="field-hint" id="mobileHint">Include country code when applicable.</span>
